@@ -6,5 +6,7 @@
   "o-base.config.module.entity_nametag.horse_info": "Horse info",
   "o-base.config.module.entity_nametag.item_info": "Item info",
   "o-base.config.module.entity_nametag.item_health": "Item health",
-  "o-base.config.module.entity_nametag.item_target": "Item target"
+  "o-base.config.module.entity_nametag.item_target": "Item target",
+  "o-base.config.module.entity_nametag.entity_id": "Entity id"
+
 }

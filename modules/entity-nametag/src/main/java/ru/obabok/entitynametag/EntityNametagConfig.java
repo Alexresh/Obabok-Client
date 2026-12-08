@@ -17,6 +17,9 @@ public class EntityNametagConfig implements OConfigInstance {
 		public boolean health = false;
 
 		@ConfigValue
+		public boolean entityId = false;
+
+		@ConfigValue
 		public boolean tropicalFishInfo = false;
 
 		@ConfigValue

@@ -34,6 +34,8 @@ public class NametagSubmitsListener implements SubmitsListener {
                 if(EntityNametagModuleInit.config.EntityNametag.health){
                     lines.add(Component.literal(livingEntity.getHealth() + "/" + livingEntity.getMaxHealth()));
                 }
+
+
                 if(entity instanceof TropicalFish tropicalFish && EntityNametagModuleInit.config.EntityNametag.tropicalFishInfo){
                     lines.add(Component.literal(tropicalFish.getBaseColor().getSerializedName() + " "
                             + tropicalFish.getPattern().getSerializedName() + " "
@@ -47,6 +49,10 @@ public class NametagSubmitsListener implements SubmitsListener {
             } else if (EntityNametagModuleInit.config.EntityNametag.itemInfo && entity instanceof ItemEntity itemEntity) {
                 if(EntityNametagModuleInit.config.EntityNametag.itemHealth) lines.add(Component.literal("H:" + ((ItemEntityAccessor)itemEntity).o_client$getItemHealth()));
                 lines.add(itemEntity.getItem().getHoverName().copy().append(" x" + itemEntity.getItem().getCount()));
+            }
+
+            if(EntityNametagModuleInit.config.EntityNametag.entityId){
+                lines.add(Component.literal("id: " + entity.getId()));
             }
 
             Vec3 p = entity.getPosition(context.levelState().worldPartialTicks);

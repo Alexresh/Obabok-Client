@@ -43,6 +43,10 @@ public class LevelRender implements TickListener {
     private static final Matrix4f TEXTURE_MATRIX = new Matrix4f();
     private static final StagedVertexBuffer stagedBuffer = new StagedVertexBuffer(() -> "Waypoints Buffer", RenderType.SMALL_BUFFER_SIZE);
     private static final ArrayList<AABB> collisionBoxes = new ArrayList<>();
+    private static final ArrayList<ColoredBox> coloredBoxes = new ArrayList<>();
+
+    public record ColoredBox(AABB box, int color) {
+    }
 
     private static final RenderPipeline BLOCKS_RENDER = RenderPipelines.register(RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
             .withLocation(Identifier.fromNamespaceAndPath(References.MOD_ID, "pipeline/box")).withDepthStencilState(Optional.empty())
@@ -67,6 +71,7 @@ public class LevelRender implements TickListener {
         });
 
         collisionBoxes.clear();
+        coloredBoxes.clear();
         if(client.level != null){
             for (int i = 0; i < listeners.size(); i++) {
                 try {
@@ -130,6 +135,14 @@ public class LevelRender implements TickListener {
             }
         }
 
+        if(!coloredBoxes.isEmpty()){
+            for (int i = 0; i < coloredBoxes.size(); i++) {
+                ColoredBox cb = coloredBoxes.get(i);
+                AABB box = cb.box();
+                renderFilledBox(matrices.last().pose(), builder, camera, box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ, cb.color());
+            }
+        }
+
         Iterator<TimedBlockRender> iter = activeHighlights.iterator();
         while (iter.hasNext()) {
             TimedBlockRender timedBlock = iter.next();
@@ -187,6 +200,10 @@ public class LevelRender implements TickListener {
 
     public static void addCollisionBox(AABB box){
         collisionBoxes.add(box);
+    }
+
+    public static void addColoredBox(AABB box, int color){
+        coloredBoxes.add(new ColoredBox(box, color));
     }
 
     public static int getHighlightCount(){
