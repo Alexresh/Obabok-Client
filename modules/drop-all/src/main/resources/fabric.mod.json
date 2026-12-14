@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "drop-all",
+	"version": "${version}",
+	"name": "DropAll",
+	"authors": [
+  	"Obabok"
+  ],
+	"environment": "*",
+	"entrypoints": {
+		"client": ["ru.obabok.dropall.DropAllModuleInit"]
+	},
+	"mixins": [
+  		{
+  			"config": "drop-all.mixins.json"
+  		}
+	]
+}
