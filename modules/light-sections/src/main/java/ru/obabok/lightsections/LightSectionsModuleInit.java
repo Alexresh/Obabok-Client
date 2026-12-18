@@ -33,6 +33,7 @@ public class LightSectionsModuleInit implements ModInitializer {
 			shadowStates.put(layer, new ConcurrentHashMap<>());
 		}
 		config = OConfig.register("LightSections", LightSectionsConfig.class, Product.ID + ".config.module");
+		ChunkSectionCommand.register();
 		Minecraft mc = Minecraft.getInstance();
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			if (mc.player != null && config.LightSections.enabled) {

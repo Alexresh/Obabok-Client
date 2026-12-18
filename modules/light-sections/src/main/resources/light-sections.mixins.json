@@ -4,7 +4,10 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"LayerLightSectionStorageMixin",
-		"LayerLightSectionStorageLayerAccessor"
+		"LayerLightSectionStorageLayerAccessor",
+		"LayerLightSectionStorageStatesAccessor",
+		"LevelLightEngineAccessor",
+		"LightEngineStorageAccessor"
 	],
 	"client": [],
 	"injectors": {
