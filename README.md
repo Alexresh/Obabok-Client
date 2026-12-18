@@ -13,6 +13,10 @@ A multi-module Fabric project: a client mod, the **OUI** library and a set of mo
 
 All modules are picked up by the build automatically: `settings.gradle` scans directories containing a `build.gradle`, and `o-base` includes every module into the fat-jar.
 
+## Modules wiki
+
+[`wiki`](modules-wiki/modules.md) — module wikis (ai generated).
+
 ## Versions
 
 - Minecraft `26.3`, loader `0.19.5`, loom `1.17-SNAPSHOT`
