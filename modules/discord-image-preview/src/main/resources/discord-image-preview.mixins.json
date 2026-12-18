@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "ru.obabok.discordimagepreview.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [],
+	"client": [
+		"ChatScreenImagePreviewMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+      "requireAnnotations": true
+    }
+}
