@@ -1,8 +1,10 @@
 package ru.obabok.discordimagepreview;
 
+import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import org.jspecify.annotations.NonNull;
 
 public class ImagePreviewTooltip implements ClientTooltipComponent {
 	private final DiscordImages.Preview preview;
@@ -14,12 +16,12 @@ public class ImagePreviewTooltip implements ClientTooltipComponent {
 	}
 
 	@Override
-	public int getWidth(Font font) {
+	public int getWidth(@NonNull Font font) {
 		return scale(preview.width());
 	}
 
 	@Override
-	public int getHeight(Font font) {
+	public int getHeight(@NonNull Font font) {
 		return scale(preview.height());
 	}
 
@@ -32,9 +34,36 @@ public class ImagePreviewTooltip implements ClientTooltipComponent {
 	}
 
 	@Override
-	public void extractImage(Font font, int x, int y, int w, int h, GuiGraphicsExtractor graphics) {
+	public void extractImage(@NonNull Font font, int x, int y, int w, int h, GuiGraphicsExtractor graphics) {
 		int width = getWidth(font);
 		int height = getHeight(font);
-		graphics.blit(preview.texture().getTextureView(), preview.texture().getSampler(), x, y, x + width, y + height, 0f, 1f, 0f, 1f);
+		DiscordImages.Frame frame = currentFrame();
+		graphics.blit(frame.texture().getTextureView(), frame.texture().getSampler(), x, y, x + width, y + height, 0f, 1f, 0f, 1f);
+	}
+
+	// выбирает кадр по прошедшему времени; анимация зациклена (elapsed %= total)
+	private DiscordImages.Frame currentFrame() {
+		List<DiscordImages.Frame> frames = preview.frames();
+		if (!DiscordImagePreviewModuleInit.config.DiscordImagePreview.animateGifs || frames.size() <= 1) {
+			return frames.getFirst(); // первый кадр, если анимация выключена или кадров один
+		}
+
+		long total = 0;
+		for (DiscordImages.Frame frame : frames) {
+			total += frame.durationMillis();
+		}
+		if (total <= 0) {
+			return frames.getFirst();
+		}
+
+		long elapsed = (System.currentTimeMillis() - preview.startedAt()) % total;
+		for (int i = 0; i < frames.size(); i++) {
+			DiscordImages.Frame frame = frames.get(i);
+			if (elapsed < frame.durationMillis()) {
+				return frame;
+			}
+			elapsed -= frame.durationMillis();
+		}
+		return frames.getLast(); // недостижимо: сумма длительностей равна total
 	}
 }

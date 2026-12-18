@@ -1,5 +1,6 @@
 {
   "o-base.config.module.discord_image_preview": "Discord image preview",
   "o-base.config.module.discord_image_preview.enabled": "Enabled",
-  "o-base.config.module.discord_image_preview.max_preview_size": "Max preview size"
+  "o-base.config.module.discord_image_preview.max_preview_size": "Max preview size",
+  "o-base.config.module.discord_image_preview.animate_gifs": "Animated gifs"
 }

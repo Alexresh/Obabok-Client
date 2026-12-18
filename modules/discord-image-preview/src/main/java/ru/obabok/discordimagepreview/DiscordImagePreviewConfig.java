@@ -16,5 +16,9 @@ public class DiscordImagePreviewConfig implements OConfigInstance {
 		// максимальный размер превью в пикселях (по большей стороне изображения)
 		@ConfigValue
 		public int maxPreviewSize = 64;
+
+		// проигрывать анимацию гифок (иначе показывается первый кадр)
+		@ConfigValue
+		public boolean animateGifs = true;
 	}
 }
