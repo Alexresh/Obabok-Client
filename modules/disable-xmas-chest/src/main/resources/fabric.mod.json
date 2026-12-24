@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "disable-xmas-chest",
+	"version": "${version}",
+	"name": "DisableXmasChest",
+	"authors": [
+  	"Obabok"
+  ],
+	"environment": "*",
+	"entrypoints": {
+		"client": ["ru.obabok.disablexmaschest.DisableXmasChestModuleInit"]
+	},
+	"mixins": [
+  		{
+  			"config": "disable-xmas-chest.mixins.json"
+  		}
+	]
+}
