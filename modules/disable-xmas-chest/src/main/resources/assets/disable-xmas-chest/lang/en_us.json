@@ -1,3 +1,4 @@
 {
-
+  "o-base.config.module.disable_xmas_chest" : "Disable xmas chest",
+  "o-base.config.module.disable_xmas_chest.disable_xmas_chest_texture" : "Disable xmas chest texture(f3+t to update)"
 }
