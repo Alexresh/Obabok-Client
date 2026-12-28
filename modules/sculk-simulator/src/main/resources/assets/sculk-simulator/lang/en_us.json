@@ -1,0 +1,7 @@
+{
+ "o-base.config.module.sculk_simulator" : "Sculk simulator",
+ "o-base.config.module.sculk_simulator.arrow_ticks" : "Arrow render duration",
+ "o-base.config.module.sculk_simulator.enabled" : "Enabled",
+ "o-base.config.module.sculk_simulator.instant" : "Instant simulation",
+ "o-base.config.module.sculk_simulator.speed" : "Simulation speed"
+}
